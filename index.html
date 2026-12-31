@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Doppelt Family</title>
+<meta name="claude:search" content="The Doppelt family tree: an interactive fan chart of about 1,800 relatives, centred on one person with ancestors fanning out above and descendants below. Click anyone for their story, family, events and sources; search by name; switch to a box chart, a timeline, a map of places, or a summary of the family lines. A genealogy site, pedigree chart or sunburst chart.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="brand" class="pill"><button id="home" type="button">The Doppelt Family</button></div>
+<div id="tr">
+  <button id="who" class="pill" type="button">Who are you?</button>
+  <button id="searchbtn" class="pill" type="button">Search</button>
+</div>
+
+<section id="v-tree" class="view">
+  <div id="canvas" class="canvas" tabindex="0" aria-label="Family tree chart. Drag to move, scroll to zoom.">
+    <svg id="svg" xmlns="http://www.w3.org/2000/svg"><g id="world"></g></svg>
+  </div>
+  <div id="key"></div>
+</section>
+
+<section id="v-timeline" class="view scrolls" hidden>
+  <div class="wrap">
+    <div class="head"><div><h2>Timeline</h2><p id="tl-lead">Births, marriages and deaths in the family, in order.</p></div>
+      <div class="chips" id="tl-chips"><button type="button" data-scope="close" aria-pressed="true">Close family</button><button type="button" data-scope="all" aria-pressed="false">Everyone with a date</button></div></div>
+    <div id="tl"></div>
+  </div>
+</section>
+
+<section id="v-places" class="view scrolls" hidden>
+  <div class="wrap">
+    <div class="head"><div><h2>Places</h2><p>Where the family was born, lived, married and died, by the places on record so far. Click a pin for the people.</p></div></div>
+    <div id="map" class="map"></div>
+    <div id="mleg" class="mlegend"></div>
+    <div id="pl"></div>
+  </div>
+</section>
+
+<section id="v-summary" class="view scrolls" hidden>
+  <div class="wrap" id="sum"></div>
+</section>
+
+<div id="tools"></div>
+<nav id="tabs" class="pill" aria-label="Views">
+  <a href="#tree">Tree</a><a href="#timeline">Timeline</a><a href="#places">Places</a><a href="#summary">Summary</a>
+</nav>
+
+<aside id="panel" hidden><button class="x" id="close" type="button" aria-label="Close">✕</button><div id="pbody"></div></aside>
+
+<dialog id="find"><input id="q" type="search" placeholder="Type a name…" autocomplete="off" aria-label="Search people"><div id="hits"></div></dialog>
+<dialog id="whod"><div class="dlg"><h2>Who are you?</h2><p class="sub">Pick yourself and every relationship in the tree is described from you.</p><input id="whoq" type="search" placeholder="Your name…" autocomplete="off" aria-label="Your name"><div id="whol"></div><div class="row"><button class="btn l" id="whoclose" type="button">Close</button></div></div></dialog>
+<dialog id="doc" aria-label="Record"></dialog>
+<dialog id="charts"><div class="dlg"><h2>Choose a chart</h2><div id="chartlist"></div><div class="row"><button class="btn l" id="chartsclose" type="button">Close</button></div></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js"></script>
+<script src="lock.js"></script>
+<div id="lock" class="lock" hidden><form class="lockbox" autocomplete="off"><h2>The Doppelt Family</h2><p>This family tree is private. Enter the passphrase to open it.</p><input type="password" name="pass" autocomplete="current-password" placeholder="Passphrase" aria-label="Passphrase"><button class="btn" type="submit">Open the tree</button><p class="msg sub"></p></form></div>
+</body>
+</html>
