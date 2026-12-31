@@ -123,4 +123,37 @@ dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:#1a181480}
 
 .av img{width:100%;height:100%;object-fit:cover;display:block}.badge.shoah{background:#efe3dc;color:#5a2a1c;margin-left:6px}
 
+/* round 11: people, records, journeys, traditional line, phone sheet */
+.handle{display:none}
+.recline{font-size:14px;margin:8px 0 0}
+.badge.trad{background:#ece8f3;color:#4a3f6b;margin-left:6px}
+.cell.trad path{fill-opacity:.42;stroke-dasharray:3 3;stroke:#b9b4a4}.cell.trad text{fill:#6f6a7c;font-style:italic}
+.node.trad rect{stroke-dasharray:3 3}.node.trad text{font-style:italic;fill:#6f6a7c}
+.tradrow small i{font-style:italic;color:#4a3f6b}
+.journey{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:var(--bg);border-radius:14px;padding:12px 14px;margin:0 0 18px;font-size:14px}
+.journey span{display:grid;line-height:1.2}.journey span b{font:400 16px var(--serif)}.journey span small{color:var(--mut)}.journey i{color:#b5b0a2;font-style:normal}.journey .lk{flex-basis:100%;margin-top:4px}
+.path.rel{background:#eef3e7}.path.rel b{color:var(--ink);font:400 18px var(--serif)}
+h3.gen{font-size:24px;margin:34px 0 10px}h3.gen span{font:14px var(--sans);color:var(--mut);margin-left:10px}
+.fam.cols{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:4px 16px}.fam.cols button{position:relative;padding-right:22px}.fam .tint{position:absolute;right:8px;top:12px;bottom:12px;width:5px;border-radius:3px}
+#ppl .av,#recs .av{flex:none}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.rcard{display:grid;gap:6px;text-align:start;background:#fff;border-radius:16px;padding:12px;align-content:start;box-shadow:0 1px 2px #0000000a}.rcard:hover{box-shadow:0 4px 18px #00000014}
+.rcard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:10px;background:var(--soft)}
+.rcard .rtxt{aspect-ratio:4/3;overflow:hidden;border-radius:10px;background:var(--softer);padding:10px 12px;font:italic 13px/1.35 var(--serif);color:#55514a}
+.rcard b{font:400 18px/1.15 var(--serif);margin-top:4px}.rcard span{font-size:13px;color:#55514a;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.rcard small{color:var(--mut);font-size:12px}
+#tools .pill button[aria-pressed=true]{background:var(--soft)}
+@media(max-width:760px){
+  .handle{display:block;width:44px;height:5px;border-radius:3px;background:#d6d2c6;margin:-10px auto 10px;cursor:pointer}
+  #panel{padding-top:14px;transition:height .25s}#panel.peek{height:40dvh}
+  .fam.cols{grid-template-columns:minmax(0,1fr)}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rcard{padding:9px}.rcard b{font-size:16px}
+  #tabs{padding:4px 4px calc(4px + env(safe-area-inset-bottom))}#tabs a{padding:8px 9px;font-size:13px}
+  .nums{gap:10px 22px}.nums dd{font-size:30px}
+  .row .btn{padding:9px 14px;font-size:14px}
+}
+/* round 12: phone header */
+@media (max-width: 760px) {
+  #brand button { font-size: 17px; padding: 12px 14px; max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #tr button { padding: 0 12px; font-size: 14px; }
+}
+
 .lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}.lockbox{width:min(420px,100%);background:#fff;border-radius:22px;padding:28px 24px;box-shadow:0 20px 70px #0002;display:grid;gap:12px}.lockbox h2{font:400 30px/1.1 var(--serif)}.lockbox p{margin:0;color:var(--mut)}.lockbox input{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px}.lockbox .btn{justify-self:start}
